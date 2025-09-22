@@ -15,9 +15,14 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        User::factory(50)->create()->each(function($user){
+            Article::factory(4)->create(['user_id' => $user->id])->each(function($article){
+                Comment::factory(5)->create([
+                    'article_id' => $article->id,
+                    'user_id' => User::inRandomOrder()->first()->id
+                ]);
+            });
+        });
+
     }
 }
